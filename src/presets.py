@@ -24,12 +24,12 @@ preset_values =  {
             "folds": 70,
             "weight": 3.00,
         },
-        "Paper":
+        "Hard":
         {
-            "subdivision": 14,
+            "subdivision": 6,
             "subsurf": 0,
             "wrinkles": 0,
-            "folds": 1,
+            "folds": 0,
             "weight": 0.60,
         },
     }
@@ -40,5 +40,5 @@ preset_types = [
     ('Simple & Fast', 'Simple & Fast', 'A simple preset for speed.'),
     ('Sharp', 'Sharp', 'A sharper preset without smoothing.'),
     ('Normal', 'Normal', 'A good and efficient preset.'),
-    ('Paper', 'Paper', 'desc'),
+    ('Hard', 'Hard', 'Does not bend much, good for paper or metals.'),
 ]
