@@ -236,9 +236,9 @@ class CLOTHDROP_OT_apply(bpy.types.Operator):
             self.report({'ERROR'}, "No object underneath! Place something below for the cloth to land on.")
             return {'CANCELLED'}
 
+        utils.CLOTHDROP_store_base(obj)
         obj.location.z = best_location.z + 0.001
                
-        utils.CLOTHDROP_store_base(obj)
 
         preset_name = context.scene.clothdrop.presets
         settings = presets.preset_values[preset_name]

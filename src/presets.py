@@ -16,13 +16,13 @@ preset_values =  {
             "folds": 75,
             "weight": 3.10,
         },
-        "Tablecloth":
+        "Normal":
         {
-            "subdivision": 32,
-            "subsurf": 2,
-            "wrinkles": 2,
-            "folds": 35,
-            "weight": 1.00,
+            "subdivision": 22,
+            "subsurf": 1,
+            "wrinkles": 70,
+            "folds": 70,
+            "weight": 3.00,
         },
         "Paper":
         {
@@ -37,8 +37,8 @@ preset_values =  {
 
     
 preset_types = [
-    ('Simple & Fast', 'Simple & Fast', 'A simple preset for speed'),
-    ('Sharp', 'Sharp', 'A sharper preset without smoothing'),
-    ('Tablecloth', 'Tablecloth', 'desc'),
+    ('Simple & Fast', 'Simple & Fast', 'A simple preset for speed.'),
+    ('Sharp', 'Sharp', 'A sharper preset without smoothing.'),
+    ('Normal', 'Normal', 'A good and efficient preset.'),
     ('Paper', 'Paper', 'desc'),
 ]
