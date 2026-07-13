@@ -3,7 +3,7 @@ from . import utils
 from . import graphics
 import mathutils
 from mathutils import Matrix
-
+from . import presets
 
 
 class CLOTHDROP_OT_draw_rectangle(bpy.types.Operator):
@@ -90,6 +90,16 @@ class CLOTHDROP_OT_draw_rectangle(bpy.types.Operator):
             plane.rotation_euler = (0, 0, plane.rotation_euler.z)
 
         plane.clothdrop.is_drawn = True
+
+        plane.clothdrop.is_drawn = True
+
+        preset_name = context.scene.clothdrop.presets
+        settings = presets.preset_values[preset_name]
+        plane.clothdrop.subdivision = settings["subdivision"]
+        plane.clothdrop.subsurf = settings["subsurf"]
+        plane.clothdrop.wrinkles = settings["wrinkles"]
+        plane.clothdrop.folds = settings["folds"]
+        plane.clothdrop.weight = settings["weight"]
 
         col = hit_obj.modifiers.get("Clothdrop_Collision")
         if not col:
@@ -229,6 +239,15 @@ class CLOTHDROP_OT_apply(bpy.types.Operator):
         obj.location.z = best_location.z + 0.001
                
         utils.CLOTHDROP_store_base(obj)
+
+        preset_name = context.scene.clothdrop.presets
+        settings = presets.preset_values[preset_name]
+        obj.clothdrop.subdivision = settings["subdivision"]
+        obj.clothdrop.subsurf = settings["subsurf"]
+        obj.clothdrop.wrinkles = settings["wrinkles"]
+        obj.clothdrop.folds = settings["folds"]
+        obj.clothdrop.weight = settings["weight"]
+
         utils.CLOTHDROP_subdivision(self, context)
         obj.clothdrop.active = True
         context.window.cursor_set('DEFAULT')

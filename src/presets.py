@@ -1,20 +1,20 @@
 preset_values =  {
-        "Heavy Cotton":
+        "Simple & Fast":
         {
-            "subdivision": 32,
-            "subsurf": 2,
-            "wrinkles": 60,
-            "folds": 50,
+            "subdivision": 12,
+            "subsurf": 0,
+            "wrinkles": 0,
+            "folds": 0,
             "weight": 2.00,
         },
 
-        "Leather":
+        "Sharp":
         {
-            "subdivision": 32,
-            "subsurf": 2,
-            "wrinkles": 0,
-            "folds": 14,
-            "weight": 8.00,
+            "subdivision": 22,
+            "subsurf": 0,
+            "wrinkles": 75,
+            "folds": 75,
+            "weight": 3.10,
         },
         "Tablecloth":
         {
@@ -37,8 +37,8 @@ preset_values =  {
 
     
 preset_types = [
-    ('Heavy Cotton', 'Heavy Cotton', 'desc'),
-    ('Leather', 'Leather', 'desc'),
+    ('Simple & Fast', 'Simple & Fast', 'A simple preset for speed'),
+    ('Sharp', 'Sharp', 'A sharper preset without smoothing'),
     ('Tablecloth', 'Tablecloth', 'desc'),
     ('Paper', 'Paper', 'desc'),
 ]

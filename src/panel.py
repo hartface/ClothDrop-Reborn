@@ -112,7 +112,7 @@ class CLOTHDROP_PT_panel(bpy.types.Panel):
     bl_label = "ClothDrop Reborn"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "ClothDrop Reborn"
+    bl_category = "ClothDrop"
 
     def draw(self, context):
         layout = self.layout
@@ -120,7 +120,6 @@ class CLOTHDROP_PT_panel(bpy.types.Panel):
         obj = context.object       
 
         CLOTHDROP_main_box(layout, scene, context)
-
 
         
 
