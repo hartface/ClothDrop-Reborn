@@ -13,7 +13,8 @@ def CLOTHDROP_main_box(layout, scene, context):
         layout.prop(scene.clothdrop, "presets")
     else:
         layout.operator("clothdrop.draw_rectangle", icon="MOD_CLOTH")
-        layout.prop(scene.clothdrop, "lock_rotation")
+        layout.prop(scene.clothdrop, "lock_rotation", expand=True, toggle=True)
+        layout.separator(type='LINE')
         layout.separator()
         layout.operator("clothdrop.apply", icon="MOD_CLOTH")
         row = layout.row()
@@ -102,7 +103,7 @@ def CLOTHDROP_main_box(layout, scene, context):
     weight_plus.delta = 1
 
     layout.separator()
-    layout.prop(obj.clothdrop, "high_friction")
+    layout.prop(obj.clothdrop, "high_friction", expand=True, toggle=True)
 
           
             
