@@ -120,6 +120,8 @@ class CLOTHDROP_OT_draw_rectangle(bpy.types.Operator):
     def invoke(self, context, event):
         self.action = False
         self._handle = None
+        self.start = (event.mouse_region_x, event.mouse_region_y)
+        self.end = self.start
         context.window.cursor_modal_set('CROSSHAIR')
         CLOTHDROP_OT_draw_rectangle.text = "ESC to cancel."
         context.area.tag_redraw()
@@ -139,6 +141,7 @@ class CLOTHDROP_OT_draw_rectangle(bpy.types.Operator):
         elif event.type == 'LEFTMOUSE' and event.value == 'PRESS':
             self.action = True
             self.start = (event.mouse_region_x, event.mouse_region_y)
+            self.end = self.start
             self._handle = bpy.types.SpaceView3D.draw_handler_add(graphics.draw_rect, (self, context), 'WINDOW', 'POST_PIXEL')
 
          
@@ -149,6 +152,10 @@ class CLOTHDROP_OT_draw_rectangle(bpy.types.Operator):
                 context.window.cursor_modal_restore()
 
                 #inheriting from aiming helper
+
+                if self.end == self.start:
+                    return {'FINISHED'}
+
                 coords = (
                     (self.start[0] + self.end[0]) / 2,
                     (self.start[1] + self.end[1]) / 2,
